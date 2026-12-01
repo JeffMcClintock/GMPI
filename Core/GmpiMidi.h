@@ -984,8 +984,8 @@ public:
 		// MIDI 2.0 messages need no conversion
 		if (midi2::isMidi2Message(msg))
 		{
-			// no conversion.
 			sink(msg, timestamp);
+			return;
 		}
 
 		const auto header = midi1::decodeHeader(msg);
