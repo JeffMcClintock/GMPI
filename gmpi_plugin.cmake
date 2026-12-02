@@ -563,6 +563,11 @@ function(gmpi_plugin)
             list(APPEND resource_srcs ${GMPI_PLUGIN_PROJECT_NAME}.rc)
             source_group(resources FILES ${resource_srcs})
         endif()
+
+        if(APPLE)
+            # macOS: the XML goes in the bundle's Resources folder, where SynthEdit's module scanner reads it.
+            set_source_files_properties(${GMPI_PLUGIN_PROJECT_NAME}.xml PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+        endif()
     endif()
 
     # How the plugin describes itself. Read once here; the macOS bundle keys and
