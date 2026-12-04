@@ -635,6 +635,7 @@ void readpluginXml(const char* xml, std::vector<pluginInfo>& plugins)
 				}
 
 				paramE->QueryBoolAttribute("private", &param.is_private);
+				paramE->QueryBoolAttribute("bypass", &param.is_bypass);
 
 				const auto persistantFlag = paramE->Attribute("persistant");
 				if (persistantFlag && strcmp(persistantFlag, "false") == 0)

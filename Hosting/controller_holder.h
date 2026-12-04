@@ -13,6 +13,7 @@ gmpi::hosting::gmpi_processor plugin;
 #include <variant>
 #include <functional>
 #include <cassert> // setFromXml's datatype-mismatch assert
+#include <cmath>
 #include <cstdlib> // strtod / atof, ditto
 #include "GmpiApiAudio.h"
 #include "GmpiSdkCommon.h"
@@ -105,7 +106,18 @@ struct GmpiParameter : public QueClient // also host-controls, might need to ren
 
 	double normalized2Real(double n) const
 	{
-		return info->minimum + n * (info->maximum - info->minimum);
+		const auto real = info->minimum + n * (info->maximum - info->minimum);
+
+		// whole numbers only for an int, enum or bool.
+		switch (info->datatype)
+		{
+		case gmpi::PinDatatype::Int32:
+		case gmpi::PinDatatype::Int64:
+		case gmpi::PinDatatype::Bool:
+			return std::floor(0.5 + real);
+		default:
+			return real;
+		}
 	}
 
 	bool setNormalised(double value)

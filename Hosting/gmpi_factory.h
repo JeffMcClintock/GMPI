@@ -36,6 +36,8 @@ public:
 //	gmpi::shared_ptr<gmpi::api::IUnknown> createInstance(gmpi::api::PluginSubtype sub_type);
 	gmpi::shared_ptr<gmpi::api::IUnknown> createInstance(const char* plugin_id, gmpi::api::PluginSubtype sub_type);
 
+	// The state chunk to read: the plug-in's rewrite of one it did not write in its present form (IStateImporter), else the chunk itself.
+	std::string importState(const char* plugin_id, const std::string& chunk);
 };
 
 } // namespace hosting

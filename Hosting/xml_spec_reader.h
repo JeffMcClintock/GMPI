@@ -160,6 +160,7 @@ struct paramInfo
 	double maximum = 1.0;
 //	double default_value = 0.0;
 	bool is_private{};
+	bool is_bypass{}; // bypass="true": the parameter a host's own bypass control drives.
 	bool is_stateful{ true };
 };
 

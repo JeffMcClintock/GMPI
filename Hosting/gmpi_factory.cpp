@@ -1,4 +1,5 @@
 #include "Hosting/gmpi_factory.h"
+#include "Extensions/StateImporter.h"
 
 #include <string>
 #include <vector>
@@ -79,6 +80,21 @@ gmpi::shared_ptr<gmpi::api::IUnknown> factory::createInstance(const char* plugin
 	}
 
 	return pluginUnknown;
+}
+
+std::string factory::importState(const char* plugin_id, const std::string& chunk)
+{
+	gmpi::shared_ptr<gmpi::api::IStateImporter> importer;
+	if (plugin_factory)
+		plugin_factory->queryInterface(&gmpi::api::IStateImporter::guid, importer.put_void());
+
+	if (!importer)
+		return chunk;
+
+	gmpi::ReturnString xml;
+	const auto r = importer->importState(plugin_id, static_cast<int32_t>(chunk.size()), reinterpret_cast<const uint8_t*>(chunk.data()), &xml);
+
+	return r == gmpi::ReturnCode::Ok && !xml.cppString.empty() ? xml.cppString : chunk;
 }
 
 } // namespace hosting
