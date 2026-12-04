@@ -6,6 +6,8 @@ gmpi::hosting::gmpi_processor plugin;
 */
 
 #include <unordered_map>
+#include <algorithm>
+#include <vector>
 #include <span>
 #include "Core/base64.h"
 #include <variant>
@@ -257,6 +259,16 @@ struct GmpiParameter : public QueClient // also host-controls, might need to ren
 // Takes the map rather than either holder so neither side has to know the
 // other exists.
 std::string writePresetXml(const std::unordered_map<int, GmpiParameter>& parameters);
+
+// A store's DAW-visible parameters, sorted by DAW tag. Tags need not be contiguous.
+std::vector<GmpiParameter*> nativeParamsByTag(pluginInfo const& info, std::unordered_map<int, GmpiParameter>& parameters);
+
+// The parameter the DAW calls 'tag', or null.
+inline GmpiParameter* findNativeParam(const std::vector<GmpiParameter*>& nativeParams, int32_t tag)
+{
+	const auto it = std::lower_bound(nativeParams.begin(), nativeParams.end(), tag, [](const GmpiParameter* p, int32_t t) { return p->info->dawTag < t; });
+	return it != nativeParams.end() && (*it)->info->dawTag == tag ? *it : nullptr;
+}
 
 // Its inverse, and likewise the ONE reader for both stores (see the definition). Reads a
 // <Preset> document's stateful parameters into the map and resets the stateful, non-host-connect

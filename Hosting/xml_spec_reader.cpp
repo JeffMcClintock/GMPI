@@ -790,11 +790,15 @@ void readpluginXml(const char* xml, std::vector<pluginInfo>& plugins)
 
 		// assign DAW tags.
 		{
+			// dawTags="id": a plug-in whose ids are the tags its users' projects already hold.
+			const auto dawTagsAt = pluginE->Attribute("dawTags");
+			const bool tagIsId = dawTagsAt && 0 == strcmp(dawTagsAt, "id");
+
 			int32_t dawTag{ 0 };
 			for (auto& param : info.parameters)
 			{
 				if (!param.is_private && param.datatype != gmpi::PinDatatype::String && param.datatype != gmpi::PinDatatype::Blob && param.datatype != gmpi::PinDatatype::Midi)
-					param.dawTag = dawTag++;
+					param.dawTag = tagIsId ? param.id : dawTag++;
 
 //				info.idToParam[param.id] = &param;
 //				dawTagToNativeIndex[param.dawTag] = 

@@ -142,7 +142,9 @@ struct paramInfo
 {
 	// parameter can have id or host control, the special VST3 BYPASS parameter can be both.
 	int32_t id{ -1 };		// identifier for parameter on the GMPI side.
-	int32_t dawTag{ -1 };	// identifier for parameter on the DAW side. (e.g. VST3 param index).
+	// The DAW's identifier for the parameter (VST3 ParamID, CLAP param id), -1 for one the DAW never sees.
+	// Its position among the DAW-visible parameters, or with <Plugin dawTags="id"> its `id`.
+	int32_t dawTag{ -1 };
 
 	HostControls hostConnect{ HostControls::None };
 
