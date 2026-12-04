@@ -48,6 +48,12 @@ enum class HostControls : int
 	ProcessRendermode,
 	ProcessBypass,
 
+	// appended, so the ids above stay as they were (a host control's parameter id is -2 - its value here)
+	ProcessClearTails, // a trigger: only a change of value matters. The plug-in drops its tails (echoes, reverb, sounding voices' releases)
+	TimeCycleStart,    // the host's loop, in quarter notes
+	TimeCycleEnd,
+	TimeCycleActive,
+
 
 #if 0 // ignoring SynthEdit-specific host controls for now.
     PatchCommands,

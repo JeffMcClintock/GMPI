@@ -68,6 +68,10 @@ static const std::unordered_map<std::string, HostControls> hostControlsInfo =
 
 	{"Process/Bypass",			HostControls::ProcessBypass },
 	{"Process/Rendermode",		HostControls::ProcessRendermode},
+	{"Process/ClearTails",		HostControls::ProcessClearTails},
+	{"Time/CycleStart",			HostControls::TimeCycleStart},
+	{"Time/CycleEnd",			HostControls::TimeCycleEnd},
+	{"Time/CycleActive",		HostControls::TimeCycleActive},
 };
 
 /*
@@ -80,8 +84,15 @@ static const std::unordered_map<std::string, HostControls> hostControlsInfo =
 
 	ProcessRendermode,
 	ProcessBypass,
+
+	ProcessClearTails,
+	TimeCycleStart,
+	TimeCycleEnd,
+	TimeCycleActive,
 */
-static std::array< const char*, 8 > hostControlNiceNames = {
+static constexpr int hostControlCount = 1 + (int)HostControls::TimeCycleActive;
+
+static std::array< const char*, hostControlCount > hostControlNiceNames = {
 	  "BPM"
 	, "Song Position"
 	, "Transport Playing"
@@ -90,9 +101,13 @@ static std::array< const char*, 8 > hostControlNiceNames = {
 	, "Denominator"
 	, "Render Mode"
 	, "Bypass"
+	, "Clear Tails"
+	, "Cycle Start"
+	, "Cycle End"
+	, "Cycle Active"
 };
 
-static std::array< gmpi::PinDatatype, 8 > hostControlDatatypes = {
+static std::array< gmpi::PinDatatype, hostControlCount > hostControlDatatypes = {
 	  gmpi::PinDatatype::Float32 // Time/Bpm
 	, gmpi::PinDatatype::Float32 // Time/QuarterNotePosition
 	, gmpi::PinDatatype::Bool    // Time/TransportPlaying
@@ -102,6 +117,10 @@ static std::array< gmpi::PinDatatype, 8 > hostControlDatatypes = {
 
 	, gmpi::PinDatatype::Int32   // Process/Rendermode
 	, gmpi::PinDatatype::Bool    // Process/Bypass
+	, gmpi::PinDatatype::Int32   // Process/ClearTails
+	, gmpi::PinDatatype::Float32 // Time/CycleStart
+	, gmpi::PinDatatype::Float32 // Time/CycleEnd
+	, gmpi::PinDatatype::Bool    // Time/CycleActive
 };
 
 template <typename E>
@@ -127,7 +146,7 @@ std::string QueryStringAttribute(tinyxml2::XMLElement* e, const char* attribute_
 
 std::optional<HostControls> intToHostControlSafe(int hc)
 {
-	if (hc >= (int)HostControls::TimeBpm && hc <= (int)HostControls::ProcessBypass)
+	if (hc >= (int)HostControls::TimeBpm && hc < hostControlCount)
 	{
 		return (HostControls)hc;
 	}
