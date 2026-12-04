@@ -184,6 +184,14 @@ struct pluginInfo
 	std::vector<pinInfo> guiPins;
 	std::vector<paramInfo> parameters;
 
+	// outputsAsStereoPairs="false": all audio inputs are one bus and all outputs another, not stereo pairs.
+	bool outputsAsStereoPairs{ true };
+
+	// noteExpressions="Volume,Pan,Tuning,Expression,Brightness": the per-note expressions a host is offered, where not the wrapper's own choice.
+	std::string noteExpressions;
+	// noteTuningRange="24": the semitones each way that note Tuning is offered over.
+	double noteTuningRange{ 12.0 };
+
 	//	platform_string pluginPath;
 	std::string pluginPath;
 	std::string vendorName;

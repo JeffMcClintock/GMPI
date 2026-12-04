@@ -789,6 +789,11 @@ void readpluginXml(const char* xml, std::vector<pluginInfo>& plugins)
 			}
 		}
 
+		pluginE->QueryBoolAttribute("outputsAsStereoPairs", &info.outputsAsStereoPairs);
+		pluginE->QueryDoubleAttribute("noteTuningRange", &info.noteTuningRange);
+		if (const auto s = pluginE->Attribute("noteExpressions"); s)
+			info.noteExpressions = s;
+
 		// assign DAW tags.
 		{
 			// dawTags="id": a plug-in whose ids are the tags its users' projects already hold.
