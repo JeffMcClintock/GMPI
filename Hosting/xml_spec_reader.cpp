@@ -38,6 +38,7 @@ static const std::unordered_map<std::string, gmpi::PinDatatype> pinDatatypeInfo 
 {
 	{"float",		gmpi::PinDatatype::Float32},
 	{"int",			gmpi::PinDatatype::Int32},
+	{"int64",		gmpi::PinDatatype::Int64},
 	{"string",		gmpi::PinDatatype::String},
 	// Synonym, to ease porting a module from SDK3. There, "string" is the WIDE
 	// type and "string_utf8" is the narrow one; here PinDatatype::String IS
@@ -810,6 +811,7 @@ void readpluginXml(const char* xml, std::vector<pluginInfo>& plugins)
 
 		pluginE->QueryBoolAttribute("outputsAsStereoPairs", &info.outputsAsStereoPairs);
 		pluginE->QueryDoubleAttribute("noteTuningRange", &info.noteTuningRange);
+		pluginE->QueryBoolAttribute("midiCcAllChannels", &info.midiCcAllChannels);
 		if (const auto s = pluginE->Attribute("noteExpressions"); s)
 			info.noteExpressions = s;
 

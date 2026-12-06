@@ -562,6 +562,10 @@ public:
 				if (size == sizeof(int32_t))
 					changed = param->setReal(static_cast<double>(*reinterpret_cast<const int32_t*>(data)));
 				break;
+			case gmpi::PinDatatype::Int64:
+				if (size == sizeof(int64_t))
+					changed = param->setReal(static_cast<double>(*reinterpret_cast<const int64_t*>(data)));
+				break;
 			case gmpi::PinDatatype::Bool:
 				if (size == sizeof(bool))
 					changed = param->setReal(static_cast<double>(*reinterpret_cast<const bool*>(data)));

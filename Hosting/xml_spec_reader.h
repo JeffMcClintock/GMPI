@@ -197,6 +197,8 @@ struct pluginInfo
 	std::string noteExpressions;
 	// noteTuningRange="24": the semitones each way that note Tuning is offered over.
 	double noteTuningRange{ 12.0 };
+	// midiCcAllChannels="true": a VST3 offers every controller on all 16 MIDI channels, not channel 1 plus the MPE set.
+	bool midiCcAllChannels{ false };
 
 	//	platform_string pluginPath;
 	std::string pluginPath;
