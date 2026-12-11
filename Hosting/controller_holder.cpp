@@ -117,7 +117,7 @@ void gmpi_controller_holder::initUi(gmpi::api::IUnknown* unknownEditor)
 		else
 		{
 			// non-parameter pins
-			const auto def = atof(pin.default_value.c_str());
+			const auto def = gmpi::parseDouble(pin.default_value.c_str());
 
 			switch (pin.datatype)
 			{
@@ -917,7 +917,7 @@ std::string writePresetXml(const std::unordered_map<int, GmpiParameter>& paramet
 		break;
 
 		default:
-			paramElement->SetAttribute("val", parameter.valueReal());
+			paramElement->SetAttribute("val", gmpi::formatDouble(parameter.valueReal()).c_str()); // not SetAttribute(double): that follows LC_NUMERIC
 			break;
 		}
 

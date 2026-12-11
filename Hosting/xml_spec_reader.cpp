@@ -5,6 +5,7 @@
 #include "xml_spec_reader.h"
 #include "parse_enum.h"
 #include "Common.h"
+#include "Core/NumberText.h"
 #include "tinyXml2/tinyxml2.h"
 
 extern "C"
@@ -344,8 +345,7 @@ void RegisterPin(
 					pind.datatype = gmpi::PinDatatype::Audio;
 
 					// multiply default by 10 (to Volts).
-					char* temp;
-					pind.default_value = std::to_string(10.0f * (float)strtod(pind.default_value.c_str(), &temp));
+					pind.default_value = gmpi::formatDouble(10.0f * (float)gmpi::parseDouble(pind.default_value.c_str()));
 				}
 			}
 		}
@@ -589,8 +589,8 @@ void readpluginXml(const char* xml, std::vector<pluginInfo>& plugins)
 					// check for min/max range.
 					const auto minPtr = paramE->Attribute("min");
 					const auto maxPtr = paramE->Attribute("max");
-					param.maximum = maxPtr ? atof(maxPtr) : 10.0f;
-					param.minimum = minPtr ? atof(minPtr) : 0.0f;
+					param.maximum = maxPtr ? gmpi::parseDouble(maxPtr) : 10.0f;
+					param.minimum = minPtr ? gmpi::parseDouble(minPtr) : 0.0f;
 				}
 
 				// Default.

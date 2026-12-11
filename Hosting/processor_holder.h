@@ -115,7 +115,7 @@ struct GmpiParameter : public QueClient // also host-controls, might need to ren
 	{
 		if (is_scalar(info->datatype))
 		{
-			value_ = atof(info->default_value_s.c_str());
+			value_ = gmpi::parseDouble(info->default_value_s.c_str());
 		}
 		else
 		{
