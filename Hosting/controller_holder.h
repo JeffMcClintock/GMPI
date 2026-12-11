@@ -10,6 +10,7 @@ gmpi::hosting::gmpi_processor plugin;
 #include <vector>
 #include <span>
 #include "Core/base64.h"
+#include "Core/NumberText.h"
 #include <variant>
 #include <functional>
 #include <cassert> // setFromXml's datatype-mismatch assert
@@ -41,14 +42,14 @@ constexpr bool is_scalar(gmpi::PinDatatype dt)
 
 // True if the whole string parses as a number; trailing whitespace tolerated.
 // Only used to assert that a scalar pin's preset text really is scalar - see
-// setFromXml. Deliberately not a parser: atof() still does the conversion.
+// setFromXml. Deliberately not a parser: gmpi::parseDouble() does the conversion.
 inline bool isNumericText(const char* s)
 {
 	if (!s)
 		return false;
 
-	char* end{};
-	(void)std::strtod(s, &end);
+	const char* end{};
+	(void)gmpi::parseDouble(s, &end);
 
 	if (end == s)
 		return false; // no conversion at all
@@ -81,7 +82,7 @@ struct GmpiParameter : public QueClient // also host-controls, might need to ren
 	{
 		if (is_scalar(info->datatype))
 		{
-			value_ = atof(info->default_value_s.c_str());
+			value_ = gmpi::parseDouble(info->default_value_s.c_str());
 		}
 		else
 		{
@@ -193,10 +194,10 @@ struct GmpiParameter : public QueClient // also host-controls, might need to ren
 		{
 			// Each pin has a fixed datatype, so a scalar pin whose preset text
 			// is not a number means the WRITER put the wrong thing in the
-			// preset. Say so rather than silently storing atof()'s 0.0, which
+			// preset. Say so rather than silently storing parseDouble's 0.0, which
 			// would surface the corruption somewhere quieter and further away.
 			assert(acceptsXmlText(textValue));
-			return setReal(atof(textValue));
+			return setReal(gmpi::parseDouble(textValue));
 		}
 		else
 		{

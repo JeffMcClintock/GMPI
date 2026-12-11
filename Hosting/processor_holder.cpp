@@ -130,7 +130,7 @@ bool gmpi_processor::start_processor(gmpi::api::IProcessorHost* host, gmpi::host
 
 			if (pin.parameterId == -1) // non-parameter pins. Just set to thier default.
 			{
-				const auto def = atof(pin.default_value.c_str());
+				const auto def = gmpi::parseDouble(pin.default_value.c_str());
 				bool hasDefault = true;
 
 				switch (pin.datatype)
